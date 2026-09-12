@@ -25,7 +25,13 @@ export class HeaderComponent {
 		{
 			label: 'Host',
 			icon: 'pi pi-server',
-			items: [],
+			items: [
+						{
+							label: 'Host Erstellen',
+							styleClass: 'host_create',
+							command: () => this.openCreatePopUp(),
+						},
+			],
 		},
 		{
 			label: 'ausklappbar',

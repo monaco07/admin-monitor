@@ -15,17 +15,22 @@ export class InputService {
     }
 
     async sendSnapshot(dto: HostInfoDTO, hostEntity: Host) {
+        hostEntity.hostname = dto.hostname
+        hostEntity.architecture = dto.architecture
+        hostEntity.displayName = dto.hostname,
+        hostEntity.kernel = dto.kernel,
+        hostEntity.operatingSystem = dto.operating_system
 
-        const hostInfo = this.hostSnapshotRepo.create({
-            architecture: dto.architecture,
+        await this.hostRepo.save(hostEntity)
+
+        const hostSnapshot = this.hostSnapshotRepo.create({
             dockerSnapshots: [],
             host: hostEntity,
-            hostname: dto.hostname,
-            kernel: dto.kernel,
-            operatingSystem: dto.operating_system
+            cpuUsage: dto.cpu_usage,
+            memoryTotal: dto.memory_total,
+            memoryUsed: dto.memory_used
         });
-
-        await this.hostSnapshotRepo.save(hostInfo);
+        await this.hostSnapshotRepo.save(hostSnapshot);
         return {
             "success": true
         }

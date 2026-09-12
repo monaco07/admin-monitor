@@ -1,4 +1,4 @@
-import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn, } from "typeorm";
+import { Column, CreateDateColumn, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn, } from "typeorm";
 import { Host } from "../host.entity";
 import { DockerSnapshot } from "./dockerSnapshot.entity";
 
@@ -16,15 +16,16 @@ export class HostSnapshot {
     @OneToMany(() => DockerSnapshot, (dockerSnapshot) => dockerSnapshot.hostSnapshot, { cascade: true })
     dockerSnapshots: DockerSnapshot[];
 
-    @Column()
-    hostname: string;
+    @CreateDateColumn()
+    timestamp: Date;
 
-    @Column()
-    operatingSystem: string;
+    // CPU
+    @Column({ type: 'double' })
+    cpuUsage: number;
+   
+    @Column({ type: 'bigint' })
+    memoryUsed: number;
 
-    @Column()
-    kernel: string;
-
-    @Column()
-    architecture: string;
+    @Column({ type: 'bigint' })
+    memoryTotal: number;
 }
