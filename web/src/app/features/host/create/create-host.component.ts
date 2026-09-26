@@ -40,7 +40,7 @@ export class CreateHostComponent {
       {
         next: () => {
           // TODO vllt erfolgsmeldung?
-          this.hostStateService.reload()
+          this.hostStateService.reload().subscribe()
           this.close()
         },
         error: (err) => {

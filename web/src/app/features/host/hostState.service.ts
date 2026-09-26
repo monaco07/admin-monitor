@@ -2,6 +2,7 @@ import { Host, inject, Service, signal } from '@angular/core'
 import { HostDTO } from './host.dto'
 import { HttpClient } from '@angular/common/http'
 import { HostService } from './host.service'
+import { EMPTY, finalize, tap } from 'rxjs'
 
 @Service()
 export class HostStateService {
@@ -12,30 +13,19 @@ export class HostStateService {
 	public readonly hosts = this._hosts.asReadonly()
 	public readonly isLoading = this._isLoading.asReadonly()
 
-	constructor() {
-		this.reload()
-	}
+reload() {
+    if (this._isLoading()) {
+        return EMPTY;
+    }
 
-	reload(): void {
-		if (this._isLoading()) {
-			return
-		}
+    this._isLoading.set(true);
 
-		this._isLoading.set(true)
-            this.hostService.getHosts()
-			.subscribe({
-				next: (hosts) => {
-					this._hosts.set(hosts)
-					this._isLoading.set(false)
-				},
-				error: (err) => {
-					this._isLoading.set(false)
-					console.error(err)
-				},
-			})
-	}
+    return this.hostService.getHosts().pipe(
+        tap(hosts => this._hosts.set(hosts)),
+        finalize(() => this._isLoading.set(false))
+    );
+}
 	getHostByID(id: number): HostDTO | null{
-		console.log("GET BY ID", id, this.hosts())
 		return this.hosts().find(h => h.id === id) || null
 	}
 }

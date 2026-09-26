@@ -1,9 +1,9 @@
 <div class="border-2 border-gray-400 p-2 rounded-3xl">
 <p-tabs [(value)]="selectedDevice" class="mb-4">
     <p-tablist>
-        @for (tab of devices; track tab.title) {
-            <p-tab [value]="tab.value">
-                {{ tab.title }}
+        @for (host of hosts; track host.id) {
+            <p-tab [value]="host.id">
+                {{ host.hostname }}
             </p-tab>
         }
     </p-tablist>
