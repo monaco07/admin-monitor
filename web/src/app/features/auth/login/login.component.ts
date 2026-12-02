@@ -26,6 +26,7 @@ export class LoginComponent implements OnInit {
   })
 
   ngOnInit(): void {
+    console.log("LOGIN COMPONENT START")
     const logoutParam = this.route.snapshot.queryParamMap.get('logout')
 
     if (this.authService.isAuthenticated()) {

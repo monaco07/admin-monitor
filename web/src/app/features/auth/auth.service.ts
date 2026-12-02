@@ -1,7 +1,7 @@
 import { computed, inject, Service, signal } from '@angular/core'
 import { UserDTO } from '../../core/user.interface'
 import { HttpClient } from '@angular/common/http'
-import { catchError, of, tap, throwError } from 'rxjs'
+import { catchError, Observable, of, tap, throwError } from 'rxjs'
 
 @Service()
 export class AuthService {
@@ -16,11 +16,12 @@ export class AuthService {
       tap((user) => this.user.set(user)),
       catchError(() => {
         this.user.set(null)
+        console.log("Fehler gefunden")
         return of(null)
       }),
     )
   }
-  login(username: string, password: string) {
+  login(username: string, password: string): Observable<UserDTO | null> {
     return this.http
       .post<UserDTO>(
         '/api/v1/auth/login',
@@ -35,6 +36,8 @@ export class AuthService {
       .pipe(
         tap((user) => this.user.set(user)),
         catchError((error) => {
+          console.log(error)
+          console.log("error")
           this.user.set(null)
           return throwError(() => error)
         }),

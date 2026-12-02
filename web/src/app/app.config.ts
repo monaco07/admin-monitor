@@ -25,10 +25,14 @@ export const appConfig: ApplicationConfig = {
         },
       },
     }),
-    provideAppInitializer(() => {
+    // Ohne das ging login nicht- hostDaten nicht priorisieren zuerst mal push ups
+   
+    /* provideAppInitializer(() => {
       const hostStateService = inject(HostStateService)
       return firstValueFrom(hostStateService.reload())
     }),
+    */
+
     provideAppInitializer(() => {
       const authService = inject(AuthService)
       return firstValueFrom(authService.loadUser())

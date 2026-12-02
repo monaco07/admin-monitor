@@ -4,11 +4,10 @@ import { AppService } from './app.service';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { InputModule } from './modules/input/input.module';
-import { DashboardService } from './modules/dashboard/dashboard.service';
-import { DashboardModule } from './modules/dashboard/dashboard.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { AuthService } from './modules/auth/auth.service';
 import { HostModule } from './modules/host/host.module';
+import { PushModule } from './modules/push/push.module';
 
 @Module({
   imports: [
@@ -26,11 +25,11 @@ import { HostModule } from './modules/host/host.module';
       }),
     }),
     InputModule,
-    DashboardModule,
     AuthModule,
-    HostModule
+    HostModule,
+    PushModule
   ],
   controllers: [AppController],
-  providers: [AppService, DashboardService],
+  providers: [AppService],
 })
 export class AppModule { }

@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms'
 import { SelectModule } from '@openng/optimus-ui/select'
 import { TabsModule } from '@openng/optimus-ui/tabs'
 import { HostStateService } from '../host/hostState.service'
+import { PushListComponent } from '../push-list/push-list.component';
 
 interface Device {
   id: string
@@ -15,7 +16,7 @@ interface Statistic {
 }
 
 @Component({
-  imports: [TabsModule, SelectModule, FormsModule],
+  imports: [TabsModule, SelectModule, FormsModule, PushListComponent],
   selector: 'app-dash',
   templateUrl: './dash.component.html',
 })
@@ -43,6 +44,7 @@ export class DashComponent {
 
   constructor() {
     effect(() => {
+          console.log("DASH COMPONENT START")
       const device = this.selectedDevice()
       const statistic = this.selectedStatistic()
 
