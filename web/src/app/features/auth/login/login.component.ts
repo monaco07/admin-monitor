@@ -53,7 +53,8 @@ export class LoginComponent implements OnInit {
       next: () => {
         this.router.navigate(['/'])
       },
-      error: () => {
+      error: (err) => {
+        console.error(err)
         this.loginError.set(true)
       },
     })

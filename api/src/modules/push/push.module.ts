@@ -4,11 +4,13 @@ import { PushService } from './push.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Push } from '../../entity/push.entity';
 import { AuthModule } from '../auth/auth.module';
+import { FcmDevice } from '../../entity/fcm-device.enity';
+import { User } from '../../entity/auth/user.entity';
 
 @Module({
   controllers: [PushController],
   providers: [PushService],
-    imports: [TypeOrmModule.forFeature([Push]), AuthModule]
+    imports: [TypeOrmModule.forFeature([Push, FcmDevice]), AuthModule]
 })
 export class PushModule {
 }

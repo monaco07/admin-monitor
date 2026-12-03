@@ -15,11 +15,13 @@ import { PushModule } from './modules/push/push.module';
       isGlobal: true
     }),
     TypeOrmModule.forRootAsync({
+
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
         type: 'better-sqlite3',
         database: configService.getOrThrow<string>('DB_PATH'),
         synchronize: true,
+        autoLoadEntities: true,
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
 
       }),

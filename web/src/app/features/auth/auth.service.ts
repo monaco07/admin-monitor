@@ -2,6 +2,7 @@ import { computed, inject, Service, signal } from '@angular/core'
 import { UserDTO } from '../../core/user.interface'
 import { HttpClient } from '@angular/common/http'
 import { catchError, Observable, of, tap, throwError } from 'rxjs'
+import { PushService } from '../../core/push.service'
 
 @Service()
 export class AuthService {
@@ -34,7 +35,13 @@ export class AuthService {
         },
       )
       .pipe(
-        tap((user) => this.user.set(user)),
+        tap((user) => {
+        
+          this.user.set(user)
+          console.log("rufe register Backend au")
+          const pushService = inject(PushService)
+          pushService.registerBackend()
+        }),
         catchError((error) => {
           console.log(error)
           console.log("error")

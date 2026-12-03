@@ -1,16 +1,41 @@
-import { Controller, Get } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req, UseInterceptors } from '@nestjs/common';
 import { PushService } from './push.service';
+import { PushRequest, RegisterRequest } from './push.dto';
+import { CookieValidationInterceptor } from '../auth/cookieValidator.interceptor';
+import { CookieRequest } from '../auth/dto/login.dto';
 
 @Controller('push')
 export class PushController {
     constructor(
         private pushService: PushService
     ){}
-    @Get()
-    async createHost(
-        //@Body() dto: CreateHostDTO
+
+    @Post()
+    async createPush(
+        @Body() pushRequest: PushRequest
     ){
-        return await this.pushService.mockData()
+        // TODO: Validation 
+        return await this.pushService.createPush(pushRequest);
     }
     
+    @Get()
+    async getAllPush(){
+        // VALIDATION request
+        // Nur wenn Admin?? 
+        return await this.pushService.getAllPush()
+    }
+
+    @Post("register")
+    @UseInterceptors(CookieValidationInterceptor)
+    
+    // 200 weil auch nur updated sein kann
+    @HttpCode(200)
+    async register(
+        @Req() req: CookieRequest,
+        @Body() registerRequest: RegisterRequest
+    ){
+        await this.pushService.register(registerRequest, req.token.user)
+        return 
+        // nichts returnen weil info braucht nur BE
+    }
 }

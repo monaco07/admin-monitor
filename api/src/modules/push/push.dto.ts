@@ -1,7 +1,23 @@
-import { PushStatus } from "../../entity/push.entity"
+import { IsEnum, IsOptional, IsString, IsNotEmpty } from 'class-validator';
+import { PushStatus } from '../../entity/push.entity';
 
-export interface PushRequest {
-    service: string,
-    description: string | undefined
-    status: PushStatus
+export class PushRequest {
+    @IsString()
+    @IsNotEmpty()
+    service: string;
+
+    @IsOptional()
+    @IsString()
+    description?: string;
+
+    @IsEnum(PushStatus)
+    status: PushStatus;
+}
+
+export class RegisterRequest{
+    @IsString()
+    @IsNotEmpty()
+    token: string
+
+    
 }
