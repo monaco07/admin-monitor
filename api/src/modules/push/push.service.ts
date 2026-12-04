@@ -5,16 +5,23 @@ import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { FcmDevice } from "../../entity/fcm-device.enity";
 import { User } from "../../entity/auth/user.entity";
+import { FirebaseService } from "./firebase.service";
 
 @Injectable()
 export class PushService {
     constructor(
+        private firebaseService: FirebaseService,
         @InjectRepository(Push) private pushRepo: Repository<Push>,
-        @InjectRepository(FcmDevice)
-        private fcmDeviceRepo: Repository<FcmDevice>,
+        @InjectRepository(FcmDevice) private fcmDeviceRepo: Repository<FcmDevice>,
     ) {}
 
+    async sendToDevice(){
+
+    }
     async createPush(pushRequest: PushRequest) {
+
+        await this.firebaseService.sendToEveryone(pushRequest.service, pushRequest.description || "")
+        
         // An Push Dienst senden (Pool?)
         await this.pushRepo.insert({
             service: pushRequest.service,
@@ -32,13 +39,13 @@ export class PushService {
         // Ansonsted neu hinzufügen
 
         const d = this.fcmDeviceRepo.findOneBy({
-            token: registerRequest.token,
+            fid: registerRequest.fid,
         });
         const device = await d;
         if (!device) {
             // Kein device => Neues anlegen
             const newDevice = this.fcmDeviceRepo.create({
-                token: registerRequest.token,
+                fid: registerRequest.fid,
                 user: user,
             });
 
@@ -47,7 +54,7 @@ export class PushService {
             // lastSeen updaten
             device.lastSeenAt = new Date();
             // entity speichern
-            await this.fcmDeviceRepo.save(device)
+            await this.fcmDeviceRepo.save(device);
         }
     }
 }

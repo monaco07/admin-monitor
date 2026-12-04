@@ -16,49 +16,60 @@ import { HttpClient } from '@angular/common/http'
 
 @Injectable({ providedIn: 'root' })
 export class PushService {
-    private http = inject(HttpClient);
+	private http = inject(HttpClient)
 
-    private installationId: string | null = null;
-    private registered = false;
+	private installationId: string | null = null
+	private registered = false
 
-    async initialize(): Promise<void> {
-        if (!(await isSupported())) return;
+	async initialize(): Promise<void> {
+		if (!(await isSupported())) return
 
-        const app = initializeApp(firebaseConfig);
-        const messaging = getMessaging(app);
+		const app = initializeApp(firebaseConfig)
+		const messaging = getMessaging(app)
 
-        onMessage(messaging, (payload) => {
-            console.log('Push empfangen:', payload);
-        });
+		onMessage(messaging, (payload) => {
+			console.log('Push empfangen:', payload)
 
-        if (Notification.permission === 'default') {
-            await Notification.requestPermission();
-        }
+			if (Notification.permission !== 'granted') return
 
-        if (Notification.permission !== 'granted') return;
+			const title = payload.notification?.title ?? 'PushUps'
+			const options: NotificationOptions = {
+				body: payload.notification?.body ?? '',
+				// icon: '/assets/icon.png',
+				// badge: '/assets/badge.png',
+                // TODO: icons
+				data: payload.data,
+			}
 
-        onRegistered(messaging, (installationId) => {
-            this.installationId = installationId;
-        });
+			new Notification(title, options)
+		})
 
-        onUnregistered(messaging, (installationId) => {
-            this.installationId = null;
-            this.registered = false;
-        });
+		if (Notification.permission === 'default') {
+			await Notification.requestPermission()
+		}
 
-        await register(messaging, { vapidKey });
-    }
+		if (Notification.permission !== 'granted') return
 
-    registerBackend(): void {
-        if (!this.installationId || this.registered) return;
+		onRegistered(messaging, (installationId) => {
+			this.installationId = installationId
+		})
 
-        this.http.post(
-            'api/v1/push/register',
-            { token: this.installationId },
-            { withCredentials: true },
-        ).subscribe({
-            next: () => this.registered = true,
-            error: (err) => console.error('Push-Registrierung fehlgeschlagen:', err)
-        });
-    }
+		onUnregistered(messaging, (installationId) => {
+			this.installationId = null
+			this.registered = false
+		})
+
+		await register(messaging, { vapidKey })
+	}
+
+	registerBackend(): void {
+		if (!this.installationId || this.registered) return
+
+		this.http
+			.post('api/v1/push/register', { fid: this.installationId }, { withCredentials: true })
+			.subscribe({
+				next: () => (this.registered = true),
+				error: (err) => console.error('Push-Registrierung fehlgeschlagen:', err),
+			})
+	}
 }

@@ -17,6 +17,6 @@ export class PushRequest {
 export class RegisterRequest{
     @IsString()
     @IsNotEmpty()
-    token: string
+    fid: string
     
 }

@@ -16,7 +16,7 @@ export class FcmDevice {
     id: number;
 
     @Column({ nullable: false })
-    token: string;
+    fid: string;
 
     @ManyToOne(() => User, (user) => user.fcmDevices, {
         onDelete: "CASCADE",
