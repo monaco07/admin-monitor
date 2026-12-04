@@ -7,7 +7,7 @@ export type Priority = "HIGH" | "MID" | "LOW"
 export interface PushUp{
     service: string
     priority: Priority
-    content: string
+    description: string
 }
 
 @Service()
