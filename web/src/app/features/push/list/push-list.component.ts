@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core'
-import { PushListService, PushUp } from './pushlist.service'
+import { PushManageService, PushUp } from '../pushmanage.service'
 
 @Component({
 	imports: [],
@@ -7,11 +7,11 @@ import { PushListService, PushUp } from './pushlist.service'
 	templateUrl: './push-list.component.html',
 })
 export class PushListComponent implements OnInit {
-	private pushListService = inject(PushListService)
+	private pushManageService = inject(PushManageService)
 	protected pushUps = signal<null | PushUp[]>(null)
 
 	ngOnInit(): void {
-		this.pushListService.getPushUps().subscribe({
+		this.pushManageService.getPushUps().subscribe({
 			next: (res: PushUp[]) => {
 				this.pushUps.set(res)
 				console.log(res)
