@@ -6,6 +6,7 @@ import { PasswordModule } from '@openng/optimus-ui/password'
 import { AuthService } from '../auth.service'
 import { ActivatedRoute, Router } from '@angular/router'
 import { MessageModule } from '@openng/optimus-ui/message'
+import { PushService } from '../../../core/push.service'
 
 @Component({
   imports: [ReactiveFormsModule, InputTextModule, PasswordModule, ButtonModule, MessageModule],
@@ -15,6 +16,7 @@ import { MessageModule } from '@openng/optimus-ui/message'
 export class LoginComponent implements OnInit {
   private fb = inject(NonNullableFormBuilder)
   private authService = inject(AuthService)
+  private pushService = inject(PushService)
   private router = inject(Router)
   private route = inject(ActivatedRoute)
 
@@ -51,6 +53,7 @@ export class LoginComponent implements OnInit {
 
     this.authService.login(credentials.username, credentials.password).subscribe({
       next: () => {
+        this.pushService.registerBackend()
         this.router.navigate(['/'])
       },
       error: (err) => {

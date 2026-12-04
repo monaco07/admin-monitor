@@ -39,7 +39,6 @@ export class PushService {
 
         onRegistered(messaging, (installationId) => {
             this.installationId = installationId;
-            this.registerBackend();
         });
 
         onUnregistered(messaging, (installationId) => {
