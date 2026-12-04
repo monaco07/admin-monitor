@@ -18,7 +18,7 @@ export class PushManageService {
 		return this.http.get<PushUp[]>('/api/v1/push', { withCredentials: true })
 	}
 
-	createPushup(pushUp: PushUp[]) {
+	createPushup(pushUp: PushUp) {
 		return this.http.post('/api/v1/push', pushUp, {
 			withCredentials: true,
 		})

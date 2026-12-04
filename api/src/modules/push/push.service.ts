@@ -19,7 +19,7 @@ export class PushService {
         await this.pushRepo.insert({
             service: pushRequest.service,
             description: pushRequest.description,
-            status: pushRequest.status,
+            priority: pushRequest.priority,
         });
     }
 

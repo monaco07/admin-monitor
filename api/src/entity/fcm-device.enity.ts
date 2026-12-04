@@ -12,11 +12,10 @@ import { User } from "./auth/user.entity";
 
 @Entity()
 export class FcmDevice {
-    
-    @PrimaryGeneratedColumn("uuid")
-    id: string;
+    @PrimaryGeneratedColumn()
+    id: number;
 
-    @Column({ type: "text" })
+    @Column({ nullable: false })
     token: string;
 
     @ManyToOne(() => User, (user) => user.fcmDevices, {

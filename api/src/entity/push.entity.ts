@@ -21,7 +21,7 @@ export class Push {
   @Column()
   service: string;
 
-  @Column({ nullable: true })
+  @Column()
   description: string;
 
   @Column({
@@ -29,7 +29,7 @@ export class Push {
     enum: PushStatus,
     default: PushStatus.MID,
   })
-  status: PushStatus;
+  priority: PushStatus;
 
   @CreateDateColumn()
   createdAt: Date;

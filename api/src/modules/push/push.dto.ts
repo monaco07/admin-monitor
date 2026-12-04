@@ -11,13 +11,12 @@ export class PushRequest {
     description?: string;
 
     @IsEnum(PushStatus)
-    status: PushStatus;
+    priority: PushStatus;
 }
 
 export class RegisterRequest{
     @IsString()
     @IsNotEmpty()
     token: string
-
     
 }

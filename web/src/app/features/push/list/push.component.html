@@ -1,3 +1,8 @@
+<p-button label="Neuen PushUp anlegen" (onClick)="openPushCreatePopUp()"/>
+
 @for (push of pushUps(); track $index){
     <p class="text-red-300">{{push.service}} hat folgendes zu Berichten: {{push.description || "Nichts"}}</p>
+}
+@if(!pushUps()){
+    <p>Keine Pushups gefunden</p>
 }
