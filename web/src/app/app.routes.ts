@@ -1,21 +1,22 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './features/home/home.component';
-import { LoginComponent } from './features/auth/login/login.component';
 import { authGuard } from './core/auth.guard';
-import { HostComponent } from './features/host/host.component';
 
 export const routes: Routes = [
     {
         canActivate: [authGuard],
         path: "",
-        component: HomeComponent
+        loadComponent: () => 
+            import('./features/home/home.component').then(c => c.HomeComponent)  
     },
     {
         path: "login",
-        component: LoginComponent
+        loadComponent: () =>
+            import("./features/auth/login/login.component").then(c => c.LoginComponent) 
     },
+
     {
         path: "host/:id",
-        component: HostComponent
+        loadComponent: () => 
+            import('./features/host/host.component').then(c => c.HostComponent)     
     }
 ];
