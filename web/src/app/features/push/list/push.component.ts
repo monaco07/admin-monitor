@@ -3,8 +3,11 @@ import { PushManageService, PushUp } from '../pushmanage.service'
 import { DialogService, DynamicDialogModule, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog'
 import { PushAddComponent } from '../add/push-add.component'
 import { ButtonModule, Button } from '@openng/optimus-ui/button';
+import { TableModule, Table } from '@openng/optimus-ui/table';
+import { DatePipe } from '@angular/common';
+import { DividerModule } from '@openng/optimus-ui/divider';
 @Component({
-	imports: [Button, DynamicDialogModule],
+	imports: [Button, DynamicDialogModule, TableModule, DatePipe, DividerModule],
 	selector: 'app-push',
 	templateUrl: './push.component.html',
 	providers: [DialogService],
