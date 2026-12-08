@@ -16,10 +16,9 @@ export class AuthController {
 
     ): Promise<UserDTO> {
         const { token, expiresAt } = await this.authService.login(loginDTO)
-
         res.cookie('session', token, {
             httpOnly: true,
-            secure: false,
+            secure: true, // auch lokale Seiten werden mit secure Cookies aufgerufen
             sameSite: 'lax',
             expires: expiresAt,
             path: '/',

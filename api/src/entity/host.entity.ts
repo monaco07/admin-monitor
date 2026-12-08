@@ -15,7 +15,7 @@ export class Host {
     @Column({nullable: true})
     currentTokenHash: string
 
-    // -----------------
+    // ----------------- Optionale für Entities
 
     @Column({ nullable: true})
     hostname: string;
