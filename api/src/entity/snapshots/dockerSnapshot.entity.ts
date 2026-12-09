@@ -1,16 +1,18 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn, } from "typeorm";
+import { Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import { HostSnapshot } from "./hostSnapshot.entity";
 
 @Entity()
 export class DockerSnapshot {
-
-    @PrimaryGeneratedColumn()
+    @PrimaryGeneratedColumn({ type: "integer" })
     id: number;
 
-    @ManyToOne(() => HostSnapshot, (hostSnapshot) => hostSnapshot.dockerSnapshots,
+    @ManyToOne(
+        () => HostSnapshot,
+        (hostSnapshot) => hostSnapshot.dockerSnapshots,
         {
-            onDelete: 'CASCADE',
-        })
+            onDelete: "CASCADE",
+            nullable: false,
+        },
+    )
     hostSnapshot: HostSnapshot;
-
 }

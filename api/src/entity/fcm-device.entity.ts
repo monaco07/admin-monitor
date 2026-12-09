@@ -3,19 +3,16 @@ import {
     CreateDateColumn,
     Entity,
     ManyToOne,
-    OneToMany,
     PrimaryGeneratedColumn,
-    TreeRepository,
 } from "typeorm";
-import { HostSnapshot } from "./snapshots/hostSnapshot.entity";
 import { User } from "./auth/user.entity";
 
 @Entity()
 export class FcmDevice {
-    @PrimaryGeneratedColumn()
+    @PrimaryGeneratedColumn({ type: "integer" })
     id: number;
 
-    @Column({ nullable: false })
+    @Column({ type: "text", nullable: false })
     fid: string;
 
     @ManyToOne(() => User, (user) => user.fcmDevices, {
@@ -24,10 +21,8 @@ export class FcmDevice {
     user: User;
 
     @Column({ type: "datetime", nullable: true })
-    lastSeenAt: Date;
+    lastSeenAt: Date | null;
 
-    @CreateDateColumn()
+    @CreateDateColumn({ type: "datetime" })
     createdAt: Date;
-
-    // TODO: lastSeenAt, isActive etc.
 }

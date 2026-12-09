@@ -22,6 +22,8 @@ import { PushModule } from "./modules/push/push.module";
                 synchronize: configService.get("NODE_ENV") === "development", // sync true wen dev, ansonsten false 
                 autoLoadEntities: true,
                 entities: [__dirname + "/**/*.entity{.ts,.js}"],
+                migrations: [__dirname + "/migrations/**/*{.js,.ts}"],
+                migrationsRun: true, // automatisches Laden der Migrations
             }),
         }),
         InputModule,

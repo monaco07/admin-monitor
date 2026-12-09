@@ -1,31 +1,43 @@
-import { Column, CreateDateColumn, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn, } from "typeorm";
+import {
+    Column,
+    CreateDateColumn,
+    Entity,
+    ManyToOne,
+    OneToMany,
+    PrimaryGeneratedColumn,
+} from "typeorm";
 import { Host } from "../host.entity";
 import { DockerSnapshot } from "./dockerSnapshot.entity";
 
 @Entity()
 export class HostSnapshot {
-
-    @PrimaryGeneratedColumn()
+    @PrimaryGeneratedColumn({ type: "integer" })
     id: number;
 
-    @ManyToOne(() => Host, (host) => host.hostSnapshots,
-        { onDelete: 'CASCADE' }
-    )
+    @ManyToOne(() => Host, (host) => host.hostSnapshots, {
+        onDelete: "CASCADE",
+        nullable: false,
+    })
     host: Host;
 
-    @OneToMany(() => DockerSnapshot, (dockerSnapshot) => dockerSnapshot.hostSnapshot, { cascade: true })
+    @OneToMany(
+        () => DockerSnapshot,
+        (dockerSnapshot) => dockerSnapshot.hostSnapshot,
+        { cascade: true },
+    )
     dockerSnapshots: DockerSnapshot[];
 
-    @CreateDateColumn()
+    @CreateDateColumn({ type: "datetime" })
     timestamp: Date;
 
     // CPU
-    @Column({ type: 'double' })
+
+    @Column({ type: "real" })
     cpuUsage: number;
-   
-    @Column({ type: 'bigint' })
+
+    @Column({ type: "integer" })
     memoryUsed: number;
 
-    @Column({ type: 'bigint' })
+    @Column({ type: "integer" })
     memoryTotal: number;
 }

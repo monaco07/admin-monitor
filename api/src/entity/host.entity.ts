@@ -1,38 +1,38 @@
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn, TreeRepository } from "typeorm";
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { HostSnapshot } from "./snapshots/hostSnapshot.entity";
 
 @Entity()
 export class Host {
-    @PrimaryGeneratedColumn()
-    id: number
+    @PrimaryGeneratedColumn({ type: "integer" })
+    id: number;
 
-    @Column()
-    displayName: string
+    @Column({ type: "text" })
+    displayName: string;
 
-    @Column({nullable: true})
-    description: string
+    @Column({ type: "text", nullable: true })
+    description: string | null;
 
-    @Column({nullable: true})
-    currentTokenHash: string
+    @Column({ type: "text", nullable: true })
+    currentTokenHash: string | null;
 
-    // ----------------- Optionale für Entities
+    // Optionale Informationen
 
-    @Column({ nullable: true})
-    hostname: string;
-    
-    @Column({ nullable: true})
-    operatingSystem: string;
+    @Column({ type: "text", nullable: true })
+    hostname: string | null;
 
-    @Column({ nullable: true})
-    kernel: string;
+    @Column({ type: "text", nullable: true })
+    operatingSystem: string | null;
 
-    @Column({ nullable: true })
-    architecture: string;
-    
-    // *********************************
-    // REFERENZEN
-    // *********************************
-    @OneToMany(() => HostSnapshot, (snapshot) => snapshot.host, {cascade: true})
+    @Column({ type: "text", nullable: true })
+    kernel: string | null;
+
+    @Column({ type: "text", nullable: true })
+    architecture: string | null;
+
+    // Referenzen
+
+    @OneToMany(() => HostSnapshot, (snapshot) => snapshot.host, {
+        cascade: true,
+    })
     hostSnapshots: HostSnapshot[];
-
 }

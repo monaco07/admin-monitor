@@ -3,7 +3,7 @@ import { PushRequest, RegisterRequest } from "./push.dto";
 import { Push } from "../../entity/push.entity";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
-import { FcmDevice } from "../../entity/fcm-device.enity";
+import { FcmDevice } from "../../entity/fcm-device.entity";
 import { User } from "../../entity/auth/user.entity";
 import { FirebaseService } from "./firebase.service";
 import { Host } from "../../entity/host.entity";

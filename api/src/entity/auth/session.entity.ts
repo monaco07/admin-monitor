@@ -1,28 +1,36 @@
-import { Column, CreateDateColumn, Entity, Index, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import {
+    Column,
+    CreateDateColumn,
+    Entity,
+    ManyToOne,
+    PrimaryGeneratedColumn,
+    UpdateDateColumn,
+} from "typeorm";
 import { User } from "./user.entity";
 
 @Entity()
 export class SessionToken {
-    @PrimaryGeneratedColumn()
-    id: number
+    @PrimaryGeneratedColumn({ type: "integer" })
+    id: number;
 
-    @Column({ unique: true })
+    @Column({ type: "text", unique: true })
     tokenHash: string;
 
     @ManyToOne(() => User, (user) => user.sessions, {
-        onDelete: 'CASCADE',
+        onDelete: "CASCADE",
+        nullable: false,
     })
     user: User;
 
-    @Column({default: false})
-    isRevoked: boolean
+    @Column({ type: "boolean", default: false })
+    isRevoked: boolean;
 
-    @Column()
+    @Column({ type: "datetime" })
     expiresAt: Date;
 
-    @CreateDateColumn()
+    @CreateDateColumn({ type: "datetime" })
     createdAt: Date;
 
-    @UpdateDateColumn()
+    @UpdateDateColumn({ type: "datetime" })
     updatedAt: Date;
 }

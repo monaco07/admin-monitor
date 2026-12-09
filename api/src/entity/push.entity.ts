@@ -1,60 +1,38 @@
-import {
-    Column,
-    CreateDateColumn,
-    Entity,
-    JoinColumn,
-    ManyToOne,
-    PrimaryGeneratedColumn,
-    UpdateDateColumn,
-} from "typeorm";
-import { User } from "./auth/user.entity";
-import { Host } from "./host.entity";
-
-export enum PushStatus {
-    HIGH = "HIGH",
-    MID = "MID",
-    LOW = "LOW",
-    INFO = "INFO",
-}
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { HostSnapshot } from "./snapshots/hostSnapshot.entity";
 
 @Entity()
-export class Push {
-
-    @PrimaryGeneratedColumn()
+export class Host {
+    @PrimaryGeneratedColumn({ type: "integer" })
     id: number;
 
-    @Column()
-    service: string;
+    @Column({ type: "text" })
+    displayName: string;
 
-    @Column()
-    description: string;
+    @Column({ type: "text", nullable: true })
+    description: string | null;
 
-    @Column({
-        type: "text",
-        enum: PushStatus,
-        default: PushStatus.MID,
+    @Column({ type: "text", nullable: true })
+    currentTokenHash: string | null;
+
+    // Optionale Informationen
+
+    @Column({ type: "text", nullable: true })
+    hostname: string | null;
+
+    @Column({ type: "text", nullable: true })
+    operatingSystem: string | null;
+
+    @Column({ type: "text", nullable: true })
+    kernel: string | null;
+
+    @Column({ type: "text", nullable: true })
+    architecture: string | null;
+
+    // Referenzen
+
+    @OneToMany(() => HostSnapshot, (snapshot) => snapshot.host, {
+        cascade: true
     })
-    priority: PushStatus;
-
-    @CreateDateColumn()
-    createdAt: Date;
-
-    @UpdateDateColumn()
-    updatedAt: Date;
-
-    @ManyToOne(() => User, {
-        nullable: true,
-        onDelete: 'SET NULL',
-    })
-    @JoinColumn({ name: 'created_by_user_id' })
-    createdByUser: User | null;
-
-    @ManyToOne(() => Host, {
-        nullable: true,
-        onDelete: 'SET NULL',
-    })
-    @JoinColumn({ name: 'created_by_host_id' })
-    createdByHost: Host | null;
-
-
+    hostSnapshots: HostSnapshot[];
 }

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { cert, getApps, initializeApp } from "firebase-admin/app";
 import { getMessaging } from "firebase-admin/messaging";
 import { InjectRepository } from "@nestjs/typeorm";
-import { FcmDevice } from "../../entity/fcm-device.enity";
+import { FcmDevice } from "../../entity/fcm-device.entity";
 import { Repository } from "typeorm";
 
 @Injectable()
