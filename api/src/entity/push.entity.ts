@@ -29,7 +29,7 @@ export class Push {
     description: string;
 
     @Column({
-        type: "text",
+        type: "varchar",
         enum: PushStatus,
         default: PushStatus.MID,
     })
