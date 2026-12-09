@@ -1,38 +1,57 @@
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
-import { HostSnapshot } from "./snapshots/hostSnapshot.entity";
+import {
+    Column,
+    CreateDateColumn,
+    Entity,
+    JoinColumn,
+    ManyToOne,
+    PrimaryGeneratedColumn,
+    UpdateDateColumn,
+} from "typeorm";
+import { User } from "./auth/user.entity";
+import { Host } from "./host.entity";
+
+export enum PushStatus {
+    HIGH = "HIGH",
+    MID = "MID",
+    LOW = "LOW",
+    INFO = "INFO",
+}
 
 @Entity()
-export class Host {
+export class Push {
     @PrimaryGeneratedColumn({ type: "integer" })
     id: number;
 
     @Column({ type: "text" })
-    displayName: string;
+    service: string;
 
-    @Column({ type: "text", nullable: true })
-    description: string | null;
+    @Column({ type: "text" })
+    description: string;
 
-    @Column({ type: "text", nullable: true })
-    currentTokenHash: string | null;
-
-    // Optionale Informationen
-
-    @Column({ type: "text", nullable: true })
-    hostname: string | null;
-
-    @Column({ type: "text", nullable: true })
-    operatingSystem: string | null;
-
-    @Column({ type: "text", nullable: true })
-    kernel: string | null;
-
-    @Column({ type: "text", nullable: true })
-    architecture: string | null;
-
-    // Referenzen
-
-    @OneToMany(() => HostSnapshot, (snapshot) => snapshot.host, {
-        cascade: true
+    @Column({
+        type: "text",
+        enum: PushStatus,
+        default: PushStatus.MID,
     })
-    hostSnapshots: HostSnapshot[];
+    priority: PushStatus;
+
+    @CreateDateColumn({ type: "datetime" })
+    createdAt: Date;
+
+    @UpdateDateColumn({ type: "datetime" })
+    updatedAt: Date;
+
+    @ManyToOne(() => User, {
+        nullable: true,
+        onDelete: "SET NULL",
+    })
+    @JoinColumn({ name: "created_by_user_id" })
+    createdByUser: User | null;
+
+    @ManyToOne(() => Host, {
+        nullable: true,
+        onDelete: "SET NULL",
+    })
+    @JoinColumn({ name: "created_by_host_id" })
+    createdByHost: Host | null;
 }

@@ -10,7 +10,7 @@ export class CreateHostDTO{
 export interface HostDTO{
     id: number,
     hostname: string,
-    description?: string
+    description?: string | null
 }
 
 export class UpdateAPITokenDTO{
