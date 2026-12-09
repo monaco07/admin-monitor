@@ -6,7 +6,6 @@ import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angu
 import { FloatLabelModule, FloatLabel } from '@openng/optimus-ui/floatlabel'
 import { InputTextModule } from '@openng/optimus-ui/inputtext'
 import { HostService } from '../host.service'
-import { HostStateService } from '../hostState.service'
 @Component({
   imports: [Button, FloatLabel, FloatLabelModule, InputTextModule, ReactiveFormsModule],
   templateUrl: './create-host.component.html',
@@ -15,7 +14,6 @@ export class CreateHostComponent {
   private fb = inject(FormBuilder)
   private ref = inject(DynamicDialogRef)
   private hostService = inject(HostService)
-  private hostStateService = inject(HostStateService)
   name: string | undefined
   description: string | undefined
 
@@ -40,7 +38,7 @@ export class CreateHostComponent {
       {
         next: () => {
           // TODO vllt erfolgsmeldung?
-          this.hostStateService.reload().subscribe()
+          this.hostService.reload().subscribe()
           this.close()
         },
         error: (err) => {

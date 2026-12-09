@@ -1,7 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core'
-import { ActivatedRoute, Router } from '@angular/router'
-import { HostStateService } from './hostState.service'
-import { HostDTO } from './host.dto'
+import { ActivatedRoute } from '@angular/router'
 import { HeaderComponent } from '../header/header.component'
 import { map } from 'rxjs'
 import { toSignal } from '@angular/core/rxjs-interop'
@@ -15,8 +13,6 @@ import { Button } from '@openng/optimus-ui/button'
 })
 export class HostComponent {
 	private route = inject(ActivatedRoute)
-	private router = inject(Router)
-	private hostStateService = inject(HostStateService)
 	private hostService = inject(HostService)
 	protected newToken = signal<string>('')
 	private hostId = toSignal(
@@ -27,7 +23,7 @@ export class HostComponent {
 	)
 
 	protected host = computed(() => {
-		return this.hostStateService.getHostByID(this.hostId())
+		return this.hostService.getHostByID(this.hostId())
 	})
 
   

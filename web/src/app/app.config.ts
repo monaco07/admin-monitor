@@ -11,7 +11,6 @@ import { provideOptimus } from '@openng/optimus-ui/config'
 import Aura from '@openng/optimus-ui-themes/aura'
 import { AuthService } from './features/auth/auth.service'
 import { firstValueFrom } from 'rxjs'
-import { HostStateService } from './features/host/hostState.service'
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -31,13 +30,5 @@ export const appConfig: ApplicationConfig = {
       const authService = inject(AuthService)
       return firstValueFrom(authService.loadUser())
     }),
-
-
-       
-    provideAppInitializer(() => {
-      const hostStateService = inject(HostStateService)
-      return firstValueFrom(hostStateService.reload())
-    }),
-
   ],
 }

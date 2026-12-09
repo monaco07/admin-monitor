@@ -4,32 +4,25 @@ import { MenubarModule } from '@openng/optimus-ui/menubar'
 import { DynamicDialogModule } from '@openng/optimus-ui/dynamicdialog'
 import { DialogService, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog'
 import { CreateHostComponent } from '../host/create/create-host.component'
-import { HostStateService } from '../host/hostState.service'
 import { HostDTO } from '../host/host.dto'
+import { HostService } from '../host/host.service'
 @Component({
 	imports: [MenubarModule, DynamicDialogModule],
 	selector: 'app-header',
 	templateUrl: './header.component.html',
 	providers: [DialogService],
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit {
 	ref: DynamicDialogRef<CreateHostComponent> | undefined
 	items = signal<MenuItem[]>([
 		{
 			label: 'Home',
 			icon: 'pi pi-home',
-			routerLink: "/"
+			routerLink: '/',
 		},
 		{
 			label: 'Host',
 			icon: 'pi pi-server',
-			items: [
-						{
-							label: 'Host Erstellen',
-							styleClass: 'host_create',
-							command: () => this.openCreatePopUp(),
-						},
-			],
 		},
 		{
 			label: 'ausklappbar',
@@ -49,19 +42,26 @@ export class HeaderComponent {
 			queryParams: { logout: true },
 		},
 	])
+
 	private dialogService = inject(DialogService)
-	private hostStateService = inject(HostStateService)
+	private hostService = inject(HostService)
+
 	constructor() {
 		effect(() => {
-			const hosts = this.hostStateService.hosts()
+			const hosts = this.hostService.hosts()
 
-			if (hosts.length === 0) {
+			if (hosts === null) {
 				return
 			}
 
 			this.loadMenuTab(hosts)
 		})
 	}
+
+	async ngOnInit(): Promise<void> {
+		await this.hostService.ensureLoaded()
+	}
+
 	loadMenuTab(hosts: HostDTO[]) {
 		this.items.update((items) => {
 			return items.map((item, index) => {

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core'
+import { Component, inject, signal } from '@angular/core'
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms'
 import { ButtonModule } from '@openng/optimus-ui/button'
 import { InputTextModule } from '@openng/optimus-ui/inputtext'
@@ -13,7 +13,7 @@ import { PushService } from '../../../core/push.service'
   selector: 'app-login',
   templateUrl: './login.component.html',
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent {
   private fb = inject(NonNullableFormBuilder)
   private authService = inject(AuthService)
   private pushService = inject(PushService)
@@ -26,19 +26,6 @@ export class LoginComponent implements OnInit {
     username: ['', [Validators.required]],
     password: ['', [Validators.required]],
   })
-
-  ngOnInit(): void {
-    console.log("LOGIN COMPONENT START")
-    const logoutParam = this.route.snapshot.queryParamMap.get('logout')
-
-    if (this.authService.isAuthenticated()) {
-      if (logoutParam === 'true') {
-        this.authService.logout()
-      } else {
-        this.router.navigate(['/'])
-      }
-    }
-  }
 
   async submit() {
     if (this.loginForm.invalid) {

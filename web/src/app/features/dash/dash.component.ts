@@ -2,7 +2,7 @@ import { Component, computed, effect, inject, Inject, OnInit, signal } from '@an
 import { FormsModule } from '@angular/forms'
 import { SelectModule } from '@openng/optimus-ui/select'
 import { TabsModule } from '@openng/optimus-ui/tabs'
-import { HostStateService } from '../host/hostState.service'
+import { HostService } from '../host/host.service'
 
 interface Device {
   id: string
@@ -21,8 +21,8 @@ interface Statistic {
 })
 export class DashComponent {
 
-  private hostStateService = inject(HostStateService)
-  protected hosts = this.hostStateService.hosts()
+  private hostService = inject(HostService)
+  protected hosts = this.hostService.hosts
   devices = [
     { title: 'RPI', value: '0' },
     { title: 'VPS', value: '1'},
