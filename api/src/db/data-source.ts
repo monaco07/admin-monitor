@@ -9,7 +9,7 @@ export default new DataSource({
     database: process.env.DB_PATH!,
 
     entities: [__dirname + "/../**/*.entity{.ts,.js}"],
-    migrations: [__dirname + "/migrations/**/*{.js,.ts}"],
+    migrations: [__dirname + "/db/migrations/**/*{.js,.ts}"],
 
     synchronize: false,
 });
